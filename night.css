@@ -86,3 +86,30 @@ button:focus-visible { outline:1px solid var(--ivory); outline-offset:1px; borde
   :root { --unit:40px; }
 }
 @media(prefers-reduced-motion:reduce) { button, button svg { animation:none!important; transition:none; } }
+#cloud {
+  position:absolute; inset:0; width:100%; height:100%;
+  background:black; pointer-events:none; opacity:0; transition:opacity .65s;
+}
+.galaxy #cloud { opacity:1; }
+#replay {
+  position:absolute; top:max(12px, env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right));
+  opacity:.8; width:46px;
+}
+#replay:hover { opacity:1; }
+.galaxy #stage { cursor:grab; }
+.galaxy #stage:active { cursor:grabbing; }
+.galaxy h1 {
+  text-shadow:0 1px 4px #050705,0 0 .18em #ffd3719c,0 0 .6em #edae4c59;
+}
+.galaxy .actions { background:radial-gradient(ellipse at center,#0009,transparent 70%); }
+.actions button { filter:drop-shadow(0 1px 3px black) drop-shadow(0 0 6px #000); }
+.actions button[aria-pressed=true] { filter:drop-shadow(0 0 6px #eda841); }
+@media(min-aspect-ratio:5/4) {
+  .galaxy h1 { left:4.4%; top:16%; transform:translateY(-50%); font-size:min(4.85vh,3.67vw); }
+}
+@media(max-aspect-ratio: 4/5) {
+  #replay { right:max(4px,env(safe-area-inset-right)); top:max(6px,env(safe-area-inset-top)); }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .galaxy h1 { font-size:5.6vh; }
+}

@@ -8,24 +8,33 @@
   <meta property="og:title" content="annie圣诞节快乐">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://luckykingking.github.io/annie-christmas/">
-  <meta property="og:image" content="https://luckykingking.github.io/annie-christmas/assets/card.jpg">
+  <meta property="og:image" content="https://luckykingking.github.io/annie-christmas/assets/galaxy.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/star.svg">
   <link rel="preload" href="assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="night.css">
+  <link rel="stylesheet" href="night.css?v=2">
   <script defer src="particles.js"></script>
   <script defer src="fireworks.js"></script>
-  <script defer src="night.js"></script>
+  <script defer src="sparkle.js"></script>
+  <script defer src="galaxy.js"></script>
+  <script defer src="night.js?v=2"></script>
 </head>
-<body>
+<body class="galaxy">
   <main>
     <picture aria-hidden="true">
       <source media="(max-aspect-ratio: 11/20)" srcset="assets/fir-portrait.webp">
       <img id="forest" src="assets/fir.webp" alt="" fetchpriority="high">
     </picture>
-    <canvas id="stage" role="img" aria-label="雪夜的冷杉挂满暖金灯、红丝带和玻璃彩球。轻点夜空放烟花，滑动洒落星光。"></canvas>
+    <canvas id="cloud" aria-hidden="true"></canvas>
+    <canvas id="stage" role="img" aria-label="旋转的绿金星河圣诞树。拖动旋转，轻点夜空放烟花。"></canvas>
     <h1 aria-label="annie圣诞节快乐"><span lang="en">annie</span>圣诞节快乐</h1>
+    <button id="replay" aria-label="重播开场" title="重播开场">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 14a10.7 10.7 0 1 1 .7 7M5.7 6v8.3H14"/>
+        <path d="M14 12.6 21 17l-7 4.4Z" fill="currentColor" stroke="none"/>
+      </svg>
+    </button>
     <div class="actions">
       <button id="music" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
         <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -57,7 +66,13 @@
       <button id="heart" aria-label="点亮爱心" title="点亮爱心" aria-pressed="false">
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <path class="off" d="M20 34C15 29 4 22 4 13.9 4 5.1 14.5 2 20 10c5.5-8 16-4.9 16 3.9C36 22 25 29 20 34Z"/>
-          <path class="on" d="m20 3-8.8 12H15L7 25h5l-7 8h30l-7-8h5l-8-10h3.8L20 3Zm0 30v4"/>
+          <path class="on" fill="currentColor" d="M20 34C15 29 4 22 4 13.9 4 5.1 14.5 2 20 10c5.5-8 16-4.9 16 3.9C36 22 25 29 20 34Z"/>
+        </svg>
+      </button>
+      <button id="scene" aria-label="切换到雪夜冷杉" title="切换到雪夜冷杉" aria-pressed="false">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path class="off" d="m20 3-9 12h4L7 25h5l-7 8h30l-7-8h5l-8-10h4L20 3Zm0 30v4"/>
+          <g class="on"><path d="M17 9c1 10 5 13 13 14-8 1-12 4-13 14-1-10-5-13-13-14 8-1 12-4 13-14ZM30 3v12m-6-6h12M8 7v6m-3-3h6"/></g>
         </svg>
       </button>
     </div>
