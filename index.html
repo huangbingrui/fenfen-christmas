@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050604">
+  <title>annie圣诞节快乐</title>
+  <meta property="og:title" content="annie圣诞节快乐">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luckykingking.github.io/annie-christmas/">
+  <meta property="og:image" content="https://luckykingking.github.io/annie-christmas/assets/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/star.svg">
+  <link rel="preload" href="assets/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="night.css">
+  <script defer src="particles.js"></script>
+  <script defer src="fireworks.js"></script>
+  <script defer src="night.js"></script>
+</head>
+<body>
+  <main>
+    <picture aria-hidden="true">
+      <source media="(max-aspect-ratio: 11/20)" srcset="assets/fir-portrait.webp">
+      <img id="forest" src="assets/fir.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="stage" role="img" aria-label="雪夜的冷杉挂满暖金灯、红丝带和玻璃彩球。轻点夜空放烟花，滑动洒落星光。"></canvas>
+    <h1 aria-label="annie圣诞节快乐"><span lang="en">annie</span>圣诞节快乐</h1>
+    <div class="actions">
+      <button id="music" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M10.5 24V7.5L26 4v16.5M10.5 10L26 6.5"/>
+          <g fill="currentColor" stroke="none">
+            <ellipse cx="7.1" cy="24.5" rx="4.3" ry="3.5" transform="rotate(-20 7 24)"/>
+            <ellipse cx="22.6" cy="21" rx="4.3" ry="3.5" transform="rotate(-20 23 21)"/>
+          </g>
+        </svg>
+      </button>
+      <button id="show" aria-label="播放烟花秀" title="播放烟花秀" aria-pressed="false">
+        <svg viewBox="0 0 60 60" stroke-width="1.45" aria-hidden="true">
+          <defs>
+            <g id="spray">
+              <path d="M33 26Q36.5 14 48 10M35 27Q45 19 56 23M35 30Q46 28 52 36M34 33Q44 38 45 48M32 34Q37 43 36 53"/>
+              <g fill="currentColor" stroke="none">
+                <path d="M48 6.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1L47 9Z"/>
+                <path d="M45 45l.9 2.1L48 48l-2.1.9L45 51l-.9-2.1L42 48l2.1-.9Z"/>
+                <circle cx="56" cy="23" r="1.4"/><circle cx="52" cy="36" r="1.3"/><circle cx="36" cy="53" r="1.2"/>
+                <circle cx="37" cy="7" r="1.1"/><circle cx="54" cy="15" r=".85"/><circle cx="51" cy="44" r=".8"/>
+              </g>
+            </g>
+          </defs>
+          <use href="#spray"/><use href="#spray" transform="translate(60 0) scale(-1 1)"/>
+          <path d="M30 24V4m0 31v21"/><circle cx="30" cy="4" r="1.2" fill="currentColor"/>
+          <path d="M30 26l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button id="heart" aria-label="点亮爱心" title="点亮爱心" aria-pressed="false">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path class="off" d="M20 34C15 29 4 22 4 13.9 4 5.1 14.5 2 20 10c5.5-8 16-4.9 16 3.9C36 22 25 29 20 34Z"/>
+          <path class="on" d="m20 3-8.8 12H15L7 25h5l-7 8h30l-7-8h5l-8-10h3.8L20 3Zm0 30v4"/>
+        </svg>
+      </button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <audio id="sound" preload="none" loop src="assets/winter.mp3"></audio>
+  </main>
+</body>
+</html>
