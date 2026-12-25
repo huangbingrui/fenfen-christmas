@@ -1,8 +1,8 @@
-# annie圣诞节快乐
+# 纷纷--christmas
 
-[打开星河圣诞树](https://luckykingking.github.io/annie-christmas/)
+[打开星河圣诞树](https://huangbingrui.github.io/fenfen-christmas/)
 
-[![旋转星河与烟花](assets/galaxy.jpg)](https://luckykingking.github.io/annie-christmas/)
+[![旋转星河与烟花](assets/galaxy.jpg)](https://huangbingrui.github.io/fenfen-christmas/)
 
 打开后，星尘从下往上旋转成树，星星亮起，烟花在树的两侧展开。开场后，整棵树持续旋转，流星拖着光尾成群划过，树的两侧不时升起小烟花。左右拖动改变角度，松手后恢复自转。双指或滚轮可以缩放，轻点夜空另放一朵烟花。右上角可重播开场，快捷键 I。
 
@@ -15,7 +15,7 @@
 
 按 Esc 可以回到圣诞树并结束烟花。主动停止烟花秀后，小烟花也会停放，重播开场或烟花秀可恢复。点击画布后按空格可暂停或恢复自转。系统选择「减少动态效果」时，自动旋转与飘雪速度会放慢，流星改为单颗出现，开场后不再自动放烟花。
 
-[![雪夜冷杉与暖金灯](assets/card.jpg)](https://luckykingking.github.io/annie-christmas/)
+[![雪夜冷杉与暖金灯](assets/card.jpg)](https://huangbingrui.github.io/fenfen-christmas/)
 
 ## 本地预览
 
