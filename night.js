@@ -10,6 +10,7 @@
   let width,height,frameId,last,time=0,amount=0,turn=0;
   let pointer=null, showing=false, wishing=false, paused=false;
   let photo=false, intro=0, autoShow=true, angle=.27, speed=0, zoom=1, goal=1;
+  let skyStart=0, ambientIn=7;
   let starFade=1, dragging=false, pinch;
   const touches=new Map();
 
@@ -46,8 +47,14 @@
     }
     if (intro>=3.36 && autoShow) {
       autoShow=false;
-      fireworks.show(width,height);
-      markShow(true);
+      playShow();
+    }
+    if (!paused && !photo && !wishing && !amount && !slow && !fireworks.active) {
+      ambientIn-=dt;
+      if (ambientIn<=0) {
+        fireworks.ambient(width,height);
+        ambientIn=2.6+Math.random()*2.4;
+      }
     }
     zoom+=(goal-zoom)*(1-exp(-dt*9));
     starFade=min(1,max(0,starFade+(photo?-1:1)*dt*1.54));
@@ -56,7 +63,7 @@
     ctx.clearRect(0,0,width,height);
     if(starFade>0 || !photo) galaxy(ctx,width,height,time,angle,intro/3.6,zoom,starFade);
     if(starFade<1) winter.tree(time,pointer,(1-progress)*(1-starFade));
-    comets(ctx,time,width,height,(1-progress)*(.74+.26*starFade));
+    comets(ctx,time-skyStart,width,height,(1-progress)*(.74+.26*starFade),slow,showing);
     if(progress>0) {
       ctx.fillStyle='rgba(2,4,4,'+(progress*.964)+')';
       ctx.fillRect(0,0,width,height);
@@ -79,6 +86,16 @@
     showing=active;
     state('show',showing,showing?'停止烟花秀':'播放烟花秀');
   }
+  function playShow() {
+    ambientIn=2.35;
+    fireworks.show(width,height);
+    markShow(true);
+  }
+  function stopShow() {
+    ambientIn=Infinity;
+    fireworks.clear();
+    markShow(false);
+  }
   function markWish(active) {
     wishing=active; turn=0;
     state('heart',wishing,wishing?'回到圣诞树':'点亮爱心');
@@ -98,15 +115,14 @@
     setScene(false);
     fireworks.clear(); markShow(false);
     paused=false; amount=0; intro=0; speed=0; angle=.27;
-    goal=zoom=1; autoShow=true; last=0;
+    goal=zoom=1; autoShow=true; skyStart=time; ambientIn=7; last=0;
     wake();
   };
   $('heart').onclick=()=>{ autoShow=false; markWish(!wishing); };
   $('show').onclick=()=>{
     autoShow=false;
-    if(showing) fireworks.clear();
-    else fireworks.show(width,height);
-    markShow(!showing);
+    if(showing) stopShow();
+    else playShow();
     wake();
   };
 
@@ -191,7 +207,7 @@
       e.preventDefault(); paused=!paused; last=0; wake();
     }
     if (e.key==='Escape') {
-      autoShow=false; markWish(false); fireworks.clear(); markShow(false);
+      autoShow=false; markWish(false); stopShow();
     }
     const action={m:'music',h:'heart',x:'show',i:'replay',t:'scene'}[e.key.toLowerCase()];
     if(action) $(action).click();

@@ -27,12 +27,12 @@
     ctx.drawImage(stamp, x - size / 2, y - size / 2, size, size);
   }
 
-  function makeRays(count, inner) {
+  function makeRays(count, inner, ring) {
     const rays = [];
     const offset = random() * TAU;
     for (let i = 0; i < count; i++) {
       const angle = offset + TAU * (i + random() * .75) / count;
-      const v = inner ? .25 + .38 * random() : .79 + .24 * random();
+      const v = ring ? .96 + .045 * random() : inner ? .25 + .38 * random() : .79 + .24 * random();
       rays.push({
         x: v * Math.cos(angle), y: v * Math.sin(angle),
         phase: random() * TAU, life: .65 + .35 * random(),
@@ -102,15 +102,15 @@
   window.createFireworks = function createFireworks() {
     const stamps = colors.map(glow);
     const shells = [];
-    let tap = 0;
+    let tap = 0, flight = 0;
 
-    function add(x, y, radius, tint, age, willow, width) {
+    function add(x, y, radius, tint, age, willow, width, ring = false) {
       // Schedule the display in viewport fractions, including during a resize.
       const count = Math.round((width < 620 ? 39 : 62) * radius / .14);
       if (shells.length >= 12) shells.shift();
       shells.push({
         x, y, radius, tint, age, willow, duration: willow ? 2.35 : 1.62,
-        outer: makeRays(count, false), inner: makeRays(Math.ceil(count * .58), true)
+        outer: makeRays(count, false, ring), inner: makeRays(Math.ceil(count * .58), true)
       });
     }
 
@@ -120,7 +120,9 @@
       clear();
       const edge = width < height ? .19 : .225;
       const pair = (delay, offset, y, radius, left, right, willow) => {
-        add(edge + offset, y, radius, left, -.74 - delay, willow, width);
+        // Leave the upper-left greeting clear on landscape displays.
+        const leftY = width >= height * 1.25 ? Math.max(y, .23 + radius) : y;
+        add(edge + offset, leftY, radius, left, -.74 - delay, willow, width);
         add(1 - edge - offset, y + .018, radius, right, -1.02 - delay, willow, width);
       };
       pair(0, 0, .335, .146, 0, 1, false);
@@ -128,6 +130,22 @@
       pair(1.58, .064, .27, .105, 1, 4, false);
       pair(2.9, .004, .332, .166, 0, 0, true);
       pair(3.31, -.072, .431, .091, 4, 1, false);
+    }
+
+    // Smaller, alternating displays leave the centre open for the moving tree.
+    function ambient(width, height) {
+      const n = flight++ % 6;
+      const left = n % 2 === 1;
+      const edge = (width < height ? .174 : .206) + random() * .035;
+      const y = (left && width >= height * 1.25 ? .365 : .287) + random() * .07;
+      const willow = n === 2 || n === 3;
+      add(left ? edge : 1 - edge, y, willow ? .132 : .112,
+        [0, 1, 4, 0, 2, 3][n], -.74, willow, width, n === 0 || n === 5);
+      if (n % 3 !== 1) {
+        const near = edge - .067;
+        add(left ? 1 - near : near, .416 + .067 * random(), .085,
+          willow ? 0 : 4, -1.27, false, width);
+      }
     }
 
     function burst(x, y, width, height) {
@@ -171,6 +189,6 @@
       ctx.restore();
     }
 
-    return { show, burst, draw, clear, get active() { return shells.length > 0; } };
+    return { show, ambient, burst, draw, clear, get active() { return shells.length > 0; } };
   };
 })();
