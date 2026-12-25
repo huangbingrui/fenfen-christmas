@@ -174,6 +174,19 @@
   function software(canvas,data) {
     const ctx=canvas.getContext('2d',{alpha:false});
     const colors=['#9fffd0','#fff0a9','#ffb796','#ffffeb'];
+    const stamps=colors.map(color=>{
+      const sprite=document.createElement('canvas');
+      sprite.width=sprite.height=48;
+      const s=sprite.getContext('2d');
+      const falloff=s.createRadialGradient(24,24,0,24,24,24);
+      falloff.addColorStop(0,color);
+      falloff.addColorStop(.23,color+'99');
+      falloff.addColorStop(.58,color+'36');
+      falloff.addColorStop(1,color+'00');
+      s.fillStyle=falloff;
+      s.fillRect(0,0,48,48);
+      return sprite;
+    });
     return (w,h,sx,sy,top,t,angle,p,unit)=>{
       const dpr=canvas.width/w;
       ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -209,9 +222,15 @@
         }
         if(x<0 || x>w || y<0 || y>h) continue;
         const size=max(.75,unit*data[i+7]*(kind===2||kind===4 ? .29 : .85));
-        ctx.fillStyle=colors[data[i+4]<data[i+5] ? 0 : data[i+6]>.75*data[i+4] ? 3 : data[i+5]<.7*data[i+4] ? 2 : 1];
+        const hue=data[i+4]<data[i+5] ? 0 : data[i+6]>.75*data[i+4] ? 3 : data[i+5]<.7*data[i+4] ? 2 : 1;
         ctx.globalAlpha=min(1,max(data[i+4],data[i+5])*alpha);
-        ctx.fillRect(x-size/2,y-size/2,size,size);
+        if(size>2.3 || kind===6) {
+          const diameter=kind===6 ? size : size*2.9;
+          ctx.drawImage(stamps[hue],x-diameter/2,y-diameter/2,diameter,diameter);
+        } else {
+          ctx.fillStyle=colors[hue];
+          ctx.fillRect(x-size/2,y-size/2,size,size);
+        }
       }
     };
   }
